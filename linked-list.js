@@ -59,11 +59,11 @@ export default class LinkedList {
         return false;
     }
 
-    find(value) {
+    find(callback) {
         let current = this.#head;
 
         for (let i = 0; i < this.#size; i++) {
-            if (current.value === value) return i;
+            if (callback(current.value, i)) return i;
             current = current.nextNode;
         }
 
